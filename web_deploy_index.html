@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ID Agency - Product Panorama</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #f5f6fa;
+    color: #1f2329;
+    padding: 32px 28px;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    padding: 0 4px;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .header-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 4px 12px rgba(37,99,235,0.25);
+  }
+  .header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e1e2e;
+    letter-spacing: 0.3px;
+  }
+  .header p {
+    font-size: 13px;
+    color: #8c8ca1;
+    margin-top: 3px;
+  }
+
+  .legend {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    background: #ffffff;
+    padding: 8px 20px;
+    border-radius: 10px;
+    border: 1px solid #e8e8ef;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: #5c5c72;
+    font-weight: 500;
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+  .legend-dot.orange { background: #f97316; box-shadow: 0 0 6px rgba(249,115,22,0.35); }
+  .legend-dot.green { background: #22c55e; box-shadow: 0 0 6px rgba(34,197,94,0.35); }
+
+  /* Section */
+  .section {
+    margin-bottom: 28px;
+    background: rgba(255,255,255,0.5);
+    border: 1px solid #e8e8ef;
+    border-radius: 16px;
+    padding: 24px 22px 22px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.03);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 20px;
+    border-radius: 10px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .section-badge.blue {
+    background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+    color: #1d4ed8;
+    border: 1px solid #93c5fd;
+  }
+  .section-badge .badge-icon {
+    font-size: 22px;
+  }
+  .section-line {
+    display: none;
+  }
+
+  /* Sub-section columns layout */
+  .subsection-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .subsection-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Sub-section label */
+  .subsection-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    border-radius: 6px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #475569;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 4px;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+  }
+  .subsection-label .sub-icon {
+    font-size: 14px;
+  }
+
+  /* Card Grid */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  /* Product Card */
+  .card {
+    background: #ffffff;
+    border: 1px solid #e8e8ef;
+    border-radius: 14px;
+    padding: 20px 22px 18px;
+    position: relative;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    min-height: 140px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .card:hover {
+    box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+  }
+  .card.orange {
+    border-left: 3.5px solid #f97316;
+  }
+  .card.orange:hover { border-color: #ea580c; border-left-color: #ea580c; }
+  .card.green {
+    border-left: 3.5px solid #22c55e;
+  }
+  .card.green:hover { border-color: #16a34a; border-left-color: #16a34a; }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+  .card-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 19px;
+  }
+  .card.orange .card-icon {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+  }
+  .card.green .card-icon {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+  }
+  .card-info { flex: 1; min-width: 0; }
+
+  .card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1e1e2e;
+    line-height: 1.3;
+  }
+  .card-desc {
+    font-size: 12.5px;
+    color: #8c8ca1;
+    line-height: 1.55;
+    margin-bottom: 14px;
+    flex: 1;
+  }
+
+  /* Playbook Buttons */
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-playbook {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 13px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-en {
+    background: #fff7ed;
+    color: #ea580c;
+    border: 1px solid #fdba74;
+  }
+  .btn-en:hover {
+    background: #ffedd5;
+    border-color: #f97316;
+    box-shadow: 0 2px 8px rgba(249,115,22,0.15);
+  }
+  .btn-id {
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #93c5fd;
+  }
+  .btn-id:hover {
+    background: #dbeafe;
+    border-color: #3b82f6;
+    box-shadow: 0 2px 8px rgba(37,99,235,0.15);
+  }
+  .btn-icon {
+    font-size: 13px;
+  }
+
+  /* Status Badge */
+  .status-badge {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    padding: 2px 9px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .status-badge.live {
+    background: #fff7ed;
+    color: #ea580c;
+    border: 1px solid #fed7aa;
+  }
+  .status-badge.upcoming {
+    background: #f0fdf4;
+    color: #16a34a;
+    border: 1px solid #bbf7d0;
+  }
+
+  @media (max-width: 900px) {
+    .card-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-left">
+    <div class="header-icon">🚀</div>
+    <div>
+      <h1>ID Agency - Product Panorama</h1>
+      <p>Indonesian agency backend product function guide and playbooks</p>
+    </div>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot orange"></div>Launched</div>
+    <div class="legend-item"><div class="legend-dot green"></div>Planned (Q3)</div>
+  </div>
+</div>
+
+<!-- Section 1: Creator Business -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-badge blue"><span class="badge-icon">👨‍👩‍👧‍👦</span> Creator Business</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="card-grid">
+
+    <div class="card orange">
+      <span class="status-badge live">Launched</span>
+      <div class="card-top">
+        <div class="card-icon">📋</div>
+        <div class="card-info">
+          <div class="card-title">Platform Playbook</div>
+        </div>
+      </div>
+      <div class="card-desc">One-stop platform guide covering agency registration, creator binding & management, and creator performance data access.</div>
+      <div class="card-actions">
+        <a class="btn-playbook btn-en" href="https://bytedance.sg.larkoffice.com/docx/DUdKdJpCXoFFYPxs5iQlKlhMgdc" target="_blank"><span class="btn-icon">🌐</span> EN Playbook</a>
+        <a class="btn-playbook btn-id" href="https://bytedance.larkoffice.com/docx/JyXbdrGQyoo2yTxURagcsSO0nkF" target="_blank"><span class="btn-icon">🇮🇩</span> ID Playbook</a>
+      </div>
+    </div>
+
+    <div class="card orange">
+      <span class="status-badge live">Launched</span>
+      <div class="card-top">
+        <div class="card-icon">🎯</div>
+        <div class="card-info">
+          <div class="card-title">Creator Marketplace</div>
+        </div>
+      </div>
+      <div class="card-desc">Discover and connect with TikTok GO creators with comprehensive performance insights to identify the best collaboration partners.</div>
+      <div class="card-actions">
+        <a class="btn-playbook btn-en" href="https://bytedance.sg.larkoffice.com/docx/KNVcdohpNoAFl3xXzyZlcTIIgnb" target="_blank"><span class="btn-icon">🌐</span> EN Playbook</a>
+        <a class="btn-playbook btn-id" href="https://bytedance.larkoffice.com/docx/ChlsdJhJGoh75OxbLS2c8JvNnkq" target="_blank"><span class="btn-icon">🇮🇩</span> ID Playbook</a>
+      </div>
+    </div>
+
+    <div class="card orange">
+      <span class="status-badge live">Launched</span>
+      <div class="card-top">
+        <div class="card-icon">📦</div>
+        <div class="card-info">
+          <div class="card-title">Collaboration Packages</div>
+        </div>
+      </div>
+      <div class="card-desc">Publish collaboration requirements, match & select creators, track collaboration fulfillment, and monitor creator performance data.</div>
+      <div class="card-actions">
+        <a class="btn-playbook btn-en" href="https://bytedance.sg.larkoffice.com/docx/Kcssd2fFOomDZyxLfXolbmOngCd" target="_blank"><span class="btn-icon">🌐</span> EN Playbook</a>
+        <a class="btn-playbook btn-id" href="https://bytedance.larkoffice.com/docx/ZEJPdgP5Ao3JVZxKdiPc4BnTndd" target="_blank"><span class="btn-icon">🇮🇩</span> ID Playbook</a>
+      </div>
+    </div>
+
+    <div class="card orange">
+      <span class="status-badge live">Launched</span>
+      <div class="card-top">
+        <div class="card-icon">🏨</div>
+        <div class="card-info">
+          <div class="card-title">Exclusive Collaboration</div>
+        </div>
+      </div>
+      <div class="card-desc">Accept high-value OTA campaign requests, manage the full creator collaboration lifecycle, and earn CPT/CPS commissions.</div>
+      <div class="card-actions">
+        <a class="btn-playbook btn-en" href="https://bytedance.sg.larkoffice.com/docx/Mg9xdwWAMouzR2xrn2ClQobDgTf" target="_blank"><span class="btn-icon">🌐</span> EN Playbook</a>
+        <a class="btn-playbook btn-id" href="https://bytedance.larkoffice.com/docx/OGxqd5M15own6gxcYcTcRjLDnHY" target="_blank"><span class="btn-icon">🇮🇩</span> ID Playbook</a>
+      </div>
+    </div>
+
+    <div class="card green">
+      <span class="status-badge upcoming">Q3 Planned</span>
+      <div class="card-top">
+        <div class="card-icon">🍽️</div>
+        <div class="card-info">
+          <div class="card-title">Dine-in Merchant Collaboration</div>
+        </div>
+      </div>
+      <div class="card-desc">Dine-in vertical merchant collaboration and agency fulfillment capabilities under development.</div>
+      <div class="card-actions"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Section 2: Service Provider -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-badge blue"><span class="badge-icon">🤝</span> Service Provider</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="subsection-columns">
+    <!-- Column 1: Service Provider -->
+    <div class="subsection-col">
+      <div class="subsection-label"><span class="sub-icon">🔐</span> Service Provider</div>
+      <div class="card orange">
+        <span class="status-badge live">Launched</span>
+        <div class="card-top">
+          <div class="card-icon">🔐</div>
+          <div class="card-info">
+            <div class="card-title">Agency Authorizations & Merchant Leads</div>
+          </div>
+        </div>
+        <div class="card-desc">Establish service provider–merchant collaborations with authorized backend data access and merchant lead distribution.</div>
+        <div class="card-actions">
+          <a class="btn-playbook btn-en" href="https://bytedance.sg.larkoffice.com/docx/NpIKdkifPoI2XRxUtiilDw02g4f" target="_blank"><span class="btn-icon">🌐</span> EN Playbook</a>
+          <a class="btn-playbook btn-id" href="https://bytedance.larkoffice.com/docx/Wl2Od4E9QoqmpjxWn7jc8dh0n8b" target="_blank"><span class="btn-icon">🇮🇩</span> ID Playbook</a>
+          <a class="btn-playbook btn-id" href="https://bytedance.larkoffice.com/wiki/UesTwdPyuisgnikQORXchb1Gn0g" target="_blank"><span class="btn-icon">📘</span> Guidelines</a>
+        </div>
+      </div>
+      <div class="card green">
+        <span class="status-badge upcoming">Q3 Planned</span>
+        <div class="card-top">
+          <div class="card-icon">🏷️</div>
+          <div class="card-info">
+            <div class="card-title">Product Management</div>
+          </div>
+        </div>
+        <div class="card-desc">Service provider product management capabilities under development.</div>
+        <div class="card-actions"></div>
+      </div>
+    </div>
+
+    <!-- Column 2: Merchant Onboarding -->
+    <div class="subsection-col">
+      <div class="subsection-label"><span class="sub-icon">📝</span> Merchant Onboarding</div>
+      <div class="card orange">
+        <span class="status-badge live">Launched</span>
+        <div class="card-top">
+          <div class="card-icon">📝</div>
+          <div class="card-info">
+            <div class="card-title">Merchant Onboarding Tool</div>
+          </div>
+        </div>
+        <div class="card-desc">Assist merchants with platform onboarding via invitation links and track their onboarding status in real time.</div>
+        <div class="card-actions">
+          <a class="btn-playbook btn-en" href="https://bytedance.larkoffice.com/wiki/NxPIwTdzkidbAykjZFLcgQExnsc" target="_blank"><span class="btn-icon">🌐</span> EN Playbook</a>
+          <a class="btn-playbook btn-id" href="https://bytedance.larkoffice.com/docx/KgZudQR0ZoMl4JxlUMPcDMbMnEc" target="_blank"><span class="btn-icon">🇮🇩</span> ID Playbook</a>
+          <a class="btn-playbook btn-id" href="https://bytedance.larkoffice.com/wiki/S8shwZQisiiRpnk7mE4czPaXnUb" target="_blank"><span class="btn-icon">📘</span> Guidelines</a>
+        </div>
+      </div>
+      <div class="card green">
+        <span class="status-badge upcoming">Q3 Planned</span>
+        <div class="card-top">
+          <div class="card-icon">🔄</div>
+          <div class="card-info">
+            <div class="card-title">Proxy Merchant Onboarding</div>
+          </div>
+        </div>
+        <div class="card-desc">Service provider proxy onboarding on behalf of merchants, under development.</div>
+        <div class="card-actions"></div>
+      </div>
+    </div>
+
+    <!-- Column 3: LIVE -->
+    <div class="subsection-col">
+      <div class="subsection-label"><span class="sub-icon">📺</span> LIVE</div>
+      <div class="card orange">
+        <span class="status-badge live">Launched</span>
+        <div class="card-top">
+          <div class="card-icon">📺</div>
+          <div class="card-info">
+            <div class="card-title">Real-time LIVE Dashboard</div>
+          </div>
+        </div>
+        <div class="card-desc">Through creator scanning authorization, live data can be viewed in real-time on the PC and supported for download.</div>
+        <div class="card-actions">
+          <a class="btn-playbook btn-en" href="https://bytedance.larkoffice.com/docx/Ak1SdMKv1oxP3uxRptYcDw9EnOc" target="_blank"><span class="btn-icon">🌐</span> EN Playbook</a>
+          <a class="btn-playbook btn-id" href="https://bytedance.larkoffice.com/docx/YqZudENYZocd2LxngsIcZTbFn2b" target="_blank"><span class="btn-icon">🇮🇩</span> ID Playbook</a>
+        </div>
+      </div>
+      <div class="card green">
+        <span class="status-badge upcoming">Q3 Planned</span>
+        <div class="card-top">
+          <div class="card-icon">🎬</div>
+          <div class="card-info">
+            <div class="card-title">Merchant LIVE Operations</div>
+          </div>
+        </div>
+        <div class="card-desc">Service providers LIVE operations for merchants, under development.</div>
+        <div class="card-actions"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Section 3: Infrastructure -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-badge blue"><span class="badge-icon">⚙️</span> Infrastructure</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="card-grid">
+
+    <div class="card orange">
+      <span class="status-badge live">Launched</span>
+      <div class="card-top">
+        <div class="card-icon">📊</div>
+        <div class="card-info">
+          <div class="card-title">Agency Data Center</div>
+        </div>
+      </div>
+      <div class="card-desc">View content analysis, revenue composition, and operation performance data in one centralized dashboard.</div>
+      <div class="card-actions">
+        <a class="btn-playbook btn-en" href="https://bytedance.larkoffice.com/wiki/KW4awpml2ihhZjkje5icFa7hnth" target="_blank"><span class="btn-icon">🌐</span> EN Playbook</a>
+        <a class="btn-playbook btn-id" href="https://bytedance.larkoffice.com/wiki/VURgwmwi3ih6Nikk5oFcMoXJnjq" target="_blank"><span class="btn-icon">🇮🇩</span> ID Playbook</a>
+      </div>
+    </div>
+
+    <div class="card orange">
+      <span class="status-badge live">Launched</span>
+      <div class="card-top">
+        <div class="card-icon">👥</div>
+        <div class="card-info">
+          <div class="card-title">User Management</div>
+        </div>
+      </div>
+      <div class="card-desc">Create roles with specific permissions to manage team access, separate duties, and protect sensitive information.</div>
+      <div class="card-actions">
+        <a class="btn-playbook btn-en" href="https://bytedance.larkoffice.com/wiki/DsM0wKGIWipjGGkyEHTcNqZNnAe" target="_blank"><span class="btn-icon">🌐</span> EN Playbook</a>
+        <a class="btn-playbook btn-id" href="https://bytedance.larkoffice.com/docx/IRkXdEFTUoDhvNx2hdIcNEUCnPe" target="_blank"><span class="btn-icon">🇮🇩</span> ID Playbook</a>
+      </div>
+    </div>
+
+    <div class="card green">
+      <span class="status-badge upcoming">Q3 PLANNED</span>
+      <div class="card-top">
+        <div class="card-icon">💰</div>
+        <div class="card-info">
+          <div class="card-title">Billing & Settlement</div>
+        </div>
+      </div>
+      <div class="card-desc">Manage end-to-end financial settlement with bill confirmation, payment tracking, and reconciliation.</div>
+      <div class="card-actions">
+        <a class="btn-playbook btn-en" href="https://bytedance.sg.larkoffice.com/docx/BnDUdtFkzot04RxUKKblBJPigQd" target="_blank"><span class="btn-icon">🌐</span> EN Playbook</a>
+        <a class="btn-playbook btn-id" href="https://bytedance.larkoffice.com/wiki/OTcIwsJzXiiiXukrl8mcFnHfnBc" target="_blank"><span class="btn-icon">🇮🇩</span> ID Playbook</a>
+      </div>
+    </div>
+
+    <div class="card green">
+      <span class="status-badge upcoming">Q3 Planned</span>
+      <div class="card-top">
+        <div class="card-icon">📈</div>
+        <div class="card-info">
+          <div class="card-title">LIVE Data Dashboard</div>
+        </div>
+      </div>
+      <div class="card-desc">LIVE streaming data dashboard capabilities under development.</div>
+      <div class="card-actions"></div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
